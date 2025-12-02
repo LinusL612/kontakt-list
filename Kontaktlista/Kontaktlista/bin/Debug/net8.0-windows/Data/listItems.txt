@@ -1,0 +1,7 @@
+6|zack|penis|1234|penis|True
+3|linus|lip|6675|linus|False
+4|linus|lundh|6675|linus|False
+7|valdemat|sand|67676767|67@67|False
+2|texsa|texas|73582|texas|False
+1|texas|lis|77876|liinnn|False
+5|anton|erik|9884|pig|False

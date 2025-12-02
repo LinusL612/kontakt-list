@@ -1,0 +1,17 @@
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\bin\Debug\net8.0-windows\Kontaktlista.exe
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\bin\Debug\net8.0-windows\Kontaktlista.deps.json
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\bin\Debug\net8.0-windows\Kontaktlista.runtimeconfig.json
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\bin\Debug\net8.0-windows\Kontaktlista.dll
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\bin\Debug\net8.0-windows\Kontaktlista.pdb
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.Form1.resources
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.csproj.GenerateResource.cache
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.AssemblyInfoInputs.cache
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.AssemblyInfo.cs
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.csproj.CoreCompileInputs.cache
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.sourcelink.json
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.dll
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\refint\Kontaktlista.dll
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.pdb
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\Kontaktlista.genruntimeconfig.cache
+C:\Users\l2lundh\Source\Repos\Kontaktlista\Kontaktlista\obj\Debug\net8.0-windows\ref\Kontaktlista.dll
