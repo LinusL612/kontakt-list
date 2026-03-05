@@ -9,10 +9,10 @@ namespace Kontaktlista
 {
     public partial class Form1 : Form
     {
-        // Store all contacts
+        // lista av kontakter
         private List<Contact> contacts = new List<Contact>();
 
-        // Track if adding or editing
+        // Håller reda på om vi lägger till eller redigerar en kontakt
         private string currentAction = string.Empty;
 
         string folderPath;
@@ -23,21 +23,20 @@ namespace Kontaktlista
             InitializeComponent();
             ListNumberBox.Enabled = false;
 
-            // Make a "Data" folder next to your .exe
+            // gör sökfältet mer användarvänligt
             folderPath = Path.Combine(Application.StartupPath, "Data");
             filePath = Path.Combine(folderPath, "listItems.txt");
 
-            // Load saved items at startup (if any)
+            // läser in kontakter från filen när appen startar
             LoadContacts();
 
 
-            // Save automatically when closing
+            // sparar kontakter när appen stängs
             this.FormClosing += Form1_FormClosing;
 
         }
 
-        // Define Contact Class
-        public class Contact
+        public class Contact // en class som innehåller alla engenskaper som en kontakt har
         {
             public string ID { get; set; }
             public string FirstName { get; set; }
@@ -46,12 +45,12 @@ namespace Kontaktlista
             public bool IsFavorite { get; set; } = false;
             public string Email { get; set; }
 
-            public override string ToString()
+            public override string ToString() // hur kontakten visas i listboxen
             {
                 return $"{ID} - {FirstName} {LastName} ({PhoneNumber}) - {Email} {IsFavorite}";
             }
         }
-        private void SaveContacts()
+        private void SaveContacts() // sparar kontakterna i en textfil i en mapp som heter Data i projektmappen, skapar mappen och filen om de inte finns
         {
             if (!Directory.Exists(folderPath))
                 Directory.CreateDirectory(folderPath);
@@ -74,15 +73,13 @@ namespace Kontaktlista
             currentAction = "Add";
         }
 
-        private void ButtonEdit_Click(object sender, EventArgs e)
+        private void ButtonEdit_Click(object sender, EventArgs e) // gör så man kan redigera en kontakt
         {
-            // Ensure a contact is selected
             if (listBox1.SelectedIndex < 0)
             {
                 MessageBox.Show("Please select a contact to edit.");
                 return;
             }
-            // Set action to Edit and populate fields
             currentAction = "Edit";
             Contact selected = contacts[listBox1.SelectedIndex];
             ListNumberBox.Text = selected.ID;
@@ -92,10 +89,9 @@ namespace Kontaktlista
             EmailBox.Text = selected.Email;
         }
 
-        private void ButtonConfirm_Click(object sender, EventArgs e)
+        private void ButtonConfirm_Click(object sender, EventArgs e) // en funktion så att du inte gör fel sak
         {
-            //Make sure no fields are empty or false
-            if (!ValidateInput()) return;
+            if (!ValidateInput()) return; // Validera att alla fält är ifyllda innan vi fortsätter
 
             bool FirstNameIsValid = Regex.IsMatch(FirstNameBox.Text, @"^[a-zA-Z\-]*?$");
             bool LastNameIsValid = Regex.IsMatch(LastNameBox.Text, @"^[a-zA-Z\-]*?$");
@@ -106,12 +102,12 @@ namespace Kontaktlista
 
                 if (currentAction == "Add")
                 {
-                    // Check for duplicates
+                    // kollar om det redan finns en kontakt med samma info
                     var duplicate = FindDuplicate(FirstNameBox.Text, LastNameBox.Text, PhoneNumberBox.Text, EmailBox.Text);
 
                     if (duplicate != null)
                     {
-                        // Ask user how to handle duplicate
+                        // Om en dubblett hittas, fråga användaren vad de vill göra
                         var result = MessageBox.Show(
                             "This contact already exists.\n\nDo you want to add a duplicate?",
                             "Duplicate Found",
@@ -120,7 +116,7 @@ namespace Kontaktlista
 
                         if (result == DialogResult.No)
                         {
-                            // Replace old contact
+                            // ersätt den befintliga kontakten med den nya informationen
                             duplicate.FirstName = FirstNameBox.Text;
                             duplicate.LastName = LastNameBox.Text;
                             duplicate.PhoneNumber = PhoneNumberBox.Text;
@@ -136,10 +132,10 @@ namespace Kontaktlista
                             StatusLabel.Text = "Cancelled.";
                             return;
                         }
-                        // If Yes → continue and add duplicate normally
+                        // om användaren väljer "Yes" så fortsätter vi och lägger till en ny kontakt trots att det är en dubblett
                     }
 
-                    // No duplicate → add new contact
+                    // lägger till kontakt i listan
                     int nextNumber = contacts.Count + 1;
                     Contact newContact = new Contact
                     {
@@ -154,15 +150,14 @@ namespace Kontaktlista
                     StatusLabel.Text = "Contact added successfully.";
                     ClearInputFields();
                 }
-
-                else if (currentAction == "Edit")
+                // om vi redigerar en kontakt så uppdateras den valda kontaktens info
+                else if (currentAction == "Edit") 
                 {
                     int selectedIndex = listBox1.SelectedIndex;
 
-                    //Check if contact is selected
+                    // kollar om det redan finns en kontakt med samma info (förutom den som redigeras)
                     if (selectedIndex >= 0)
                     {
-                        //Edit contact info
                         Contact edited = contacts[selectedIndex];
                         edited.ID = ListNumberBox.Text;
                         edited.FirstName = FirstNameBox.Text;
@@ -176,15 +171,13 @@ namespace Kontaktlista
             }
             else
             {
-                //Error message
                 MessageBox.Show("First Name and Last Name should only contain letters. Phone Numbers should only contain numbers from 0-9");
             }
-            //Refresh list and reset action
             RefreshList();
             currentAction = string.Empty;
         }
 
-        //Clear text fields function
+        // rensar alla inputfält
         private void ClearInputFields()
         {
             ListNumberBox.Clear();
@@ -194,7 +187,7 @@ namespace Kontaktlista
             EmailBox.Clear();
         }
 
-        //Validate input fields function
+        // kollar så att inga fält är tomma
         private bool ValidateInput()
         {
             if (
@@ -209,7 +202,7 @@ namespace Kontaktlista
             return true;
         }
 
-        // Fill fields when selecting a contact from the list
+        // gör så att kontaktens valda information blir printad i inputfälten
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (listBox1.SelectedIndex >= 0)
@@ -226,10 +219,10 @@ namespace Kontaktlista
         private void ButtonDelete_Click_1(object sender, EventArgs e)
         {
             int index = listBox1.SelectedIndex;
-            //Check if contact is selected
+            // kollar så att en kontakt är vald innan den tas bort
             if (index >= 0)
             {
-                //Confirm deletion
+                // bekräftelse innan kontakt tas bort
                 var result = MessageBox.Show("Are you sure you want to delete this contact?", "Confirm Delete", MessageBoxButtons.YesNo);
                 if (result == DialogResult.Yes)
                 {
@@ -240,14 +233,13 @@ namespace Kontaktlista
             }
             else
             {
-                //Error message
                 MessageBox.Show("Please select a contact to delete.");
             }
         }
 
         private void ListClearButton_Click(object sender, EventArgs e)
         {
-            //Clear entire contact list
+            // bekräftelse innan alla kontakter tas bort
             contacts.Clear();
             ClearInputFields();
             RefreshList();
@@ -256,13 +248,14 @@ namespace Kontaktlista
 
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
-            SaveContacts(); // Auto-save before app closes
+            SaveContacts(); // spara kontakter när appen stängs
         }
-        private void buttonFavorite_Click_1(object sender, EventArgs e) // Toggle favorite status
+        private void buttonFavorite_Click_1(object sender, EventArgs e) // gör så man kan ha favorit
         {
             int index = listBox1.SelectedIndex;
             if (index < 0) return;
 
+            // hittar den valde kontakt i listan baserat på den sorterade ordningen i listboxen
             Contact selectedContact = contacts.OrderByDescending(x => x.IsFavorite).ToList()[index];
 
             selectedContact.IsFavorite = !selectedContact.IsFavorite;
@@ -270,7 +263,7 @@ namespace Kontaktlista
             SaveContacts();
             RefreshList();
 
-            // Reselect the contact after sorting 
+            // återväljer contact som var vald innan 
             int newIndex = contacts
                 .OrderByDescending(x => x.IsFavorite)
                 .ToList()
@@ -279,7 +272,7 @@ namespace Kontaktlista
             if (newIndex >= 0)
                 listBox1.SelectedIndex = newIndex;
         }
-        private void RefreshList() // Refresh contact list display in listbox
+        private void RefreshList() // uppdaterar listboxen så att favoriter är längst upp och att det står en stjärna bredvid favoriter
         {
             int oldIndex = listBox1.SelectedIndex;
 
@@ -287,7 +280,7 @@ namespace Kontaktlista
 
             listBox1.Items.Clear();
 
-            foreach (var c in sorted)
+            foreach (var c in sorted) // lägger till en stjärna bredvid favoriter
             {
                 string display = c.IsFavorite
                     ? $"⭐ {c.ID} - {c.FirstName} {c.LastName} ({c.PhoneNumber}) - {c.Email}"
@@ -295,18 +288,18 @@ namespace Kontaktlista
 
                 listBox1.Items.Add(display);
             }
-
+            // försöker återvälja den kontakt som var vald innan uppdateringen, om den fortfarande finns
             if (oldIndex >= 0 && oldIndex < listBox1.Items.Count)
                 listBox1.SelectedIndex = oldIndex;
         }
-        private void LoadContacts() // Load contacts from file
+        private void LoadContacts() // läser in kontakter från textfilen 
         {
             if (!File.Exists(filePath)) return;
 
             contacts.Clear();
             string[] lines = File.ReadAllLines(filePath);
 
-            foreach (string line in lines)
+            foreach (string line in lines) // delar upp varje rad i textfilen i delar med '|'
             {
                 string[] parts = line.Split('|');
 
@@ -327,7 +320,7 @@ namespace Kontaktlista
 
             RefreshList();
         }
-        private Contact FindDuplicate(string firstName, string lastName, string phone, string email) // Find duplicate contacts in listbox
+        private Contact FindDuplicate(string firstName, string lastName, string phone, string email) // letar efter dubletter
         { 
             return contacts.FirstOrDefault(c =>
                 c.FirstName.Equals(firstName, StringComparison.OrdinalIgnoreCase) &&
@@ -335,7 +328,7 @@ namespace Kontaktlista
                 c.PhoneNumber == phone &&
                 c.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
         }
-        private void RefreshListFiltered(string filter) // Filtered search function
+        private void RefreshListFiltered(string filter) // filtrerad uppdaterad lista efter favoriter
         {
             listBox1.Items.Clear();
 
@@ -343,11 +336,11 @@ namespace Kontaktlista
                 .OrderByDescending(c => c.IsFavorite)
                 .ToList();
 
-            foreach (var c in sorted) 
+            foreach (var c in sorted) // lägger till en stjärna bredvid favoriter och filtrerar efter sökordet i alla kontaktens egenskaper
             {
                 string fullText = $"{c.FirstName} {c.LastName} {c.PhoneNumber} {c.Email}".ToLower();
 
-                if (fullText.Contains(filter.ToLower())) 
+                if (fullText.Contains(filter.ToLower())) // om sökordet finns i någon av kontaktens egenskaper så visas den i listan
                 {
                     string display = c.IsFavorite
                         ? $"⭐ {c.ID} - {c.FirstName} {c.LastName} ({c.PhoneNumber}) - {c.Email}"
@@ -357,7 +350,7 @@ namespace Kontaktlista
                 }
             }
         }
-        private void SearchBox_TextChanged(object sender, EventArgs e) // Search functionality in textbox
+        private void SearchBox_TextChanged(object sender, EventArgs e) // sök egenskap i listan
         {
             string filter = SearchBox.Text;
             if (string.IsNullOrWhiteSpace(filter))
@@ -369,14 +362,14 @@ namespace Kontaktlista
                 RefreshListFiltered(filter);
             }
         }
-        private void numbersortB_Click(object sender, EventArgs e) // Sort by number when clicked
+        private void numbersortB_Click(object sender, EventArgs e) // sorterar efter nummer när klickat
         {
             contacts = contacts.OrderByDescending(c => c.IsFavorite)
                    .ThenBy(c => c.PhoneNumber)
                    .ToList();
             RefreshList();
         }
-        private void namesortB_Click(object sender, EventArgs e) // Sort by name when clicked
+        private void namesortB_Click(object sender, EventArgs e) // Sorterar efter namn när klickat
         {
             contacts = contacts.OrderByDescending(c => c.IsFavorite)
                    .ThenBy(c => c.FirstName)

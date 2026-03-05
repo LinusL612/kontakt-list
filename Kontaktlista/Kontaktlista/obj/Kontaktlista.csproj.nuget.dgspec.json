@@ -1,15 +1,15 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\l2lundh\\Source\\Repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj": {}
+    "C:\\Users\\l2lundh\\source\\repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj": {}
   },
   "projects": {
-    "C:\\Users\\l2lundh\\Source\\Repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj": {
+    "C:\\Users\\l2lundh\\source\\repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\l2lundh\\Source\\Repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj",
+        "projectUniqueName": "C:\\Users\\l2lundh\\source\\repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj",
         "projectName": "Kontaktlista",
-        "projectPath": "C:\\Users\\l2lundh\\Source\\Repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj",
+        "projectPath": "C:\\Users\\l2lundh\\source\\repos\\Kontaktlista\\Kontaktlista\\Kontaktlista.csproj",
         "packagesPath": "C:\\Users\\l2lundh\\.nuget\\packages\\",
         "outputPath": "C:\\Users\\l2lundh\\Source\\Repos\\Kontaktlista\\Kontaktlista\\obj\\",
         "projectStyle": "PackageReference",
